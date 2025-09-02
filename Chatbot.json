@@ -1,0 +1,133 @@
+{
+  "name": "Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -304,
+        -16
+      ],
+      "id": "c8ed8f23-764d-4387-a3e8-f323b465e70a",
+      "name": "Telegram Trigger",
+      "webhookId": "1e0c166b-698f-41ca-bb75-0b6015a1fd3f",
+      "credentials": {
+        "telegramApi": {
+          "id": "p2BLq11JCnRRdhcd",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Kamu Adalah AI Asistent yang bernama EsaAI"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -16
+      ],
+      "id": "e0e492c7-68cf-4962-b950-07bddd7d5a36",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        192
+      ],
+      "id": "6fb0ca06-eac8-448e-9c90-a9280dc0628f",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "NZlADMHtSTq8hTTn",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -16
+      ],
+      "id": "a8684758-05b1-44d3-ae14-b080e580bd14",
+      "name": "Send a text message",
+      "webhookId": "5f8964c1-1cb4-47a9-9283-c84c813a5ac0",
+      "credentials": {
+        "telegramApi": {
+          "id": "p2BLq11JCnRRdhcd",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "dde0cce2-61ca-47c0-9c02-a6de4256cef7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b4a103065508e60bfc23d9fd89e2f9a163a0043799dad53468e7dac045f1d18c"
+  },
+  "id": "FXdSnAltm11iqlNa",
+  "tags": []
+}
